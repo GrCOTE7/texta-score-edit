@@ -1,4 +1,5 @@
 import { useEditor } from "../../../editor/useEditor";
+import { DURATION_IN_BEATS } from "../../../editor/model";
 import type { NoteDuration } from "../../../editor/model";
 import "../sidebar.css";
 
@@ -24,12 +25,6 @@ export default function Elements() {
   } = useEditor();
   const beatsPerMeasure =
     (score.timeNumerator * 4) / score.timeDenominator;
-  const durationBeats: Record<NoteDuration, number> = {
-    whole: 4,
-    half: 2,
-    quarter: 1,
-    eighth: 0.5,
-  };
   const toolHelp: Record<typeof activeTool, string> = {
     select: "Cliquez sur une note pour la sélectionner, puis faites-la glisser pour la déplacer.",
     edit: "Cliquez sur la portée pour écrire. Faites glisser une note existante pour la déplacer.",
@@ -63,7 +58,7 @@ export default function Elements() {
             type="button"
             className={noteDuration === value ? "symbol-option selected" : "symbol-option"}
             aria-pressed={noteDuration === value}
-            disabled={durationBeats[value] > beatsPerMeasure}
+            disabled={DURATION_IN_BEATS[value] > beatsPerMeasure}
             onClick={() => setNoteDuration(value)}
           >
             <span className="symbol-glyph" aria-hidden="true">{symbol}</span>

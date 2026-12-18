@@ -2,7 +2,7 @@ import "./sidebar.css";
 import Property from "./Property/Property";
 import Page from "./Page/Page";
 import Elements from "./elements/Elements";
-import View from "./View/View"
+import View from "./View/View";
 import type { SidebarTab } from "../../editor/model";
 
 type Props = {

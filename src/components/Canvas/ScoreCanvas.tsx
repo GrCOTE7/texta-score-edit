@@ -8,6 +8,7 @@ import {
 } from "react";
 import Toolbar from "./Toolbar";
 import { useEditor } from "../../editor/useEditor";
+import { DURATION_IN_BEATS } from "../../editor/model";
 import {
   MAX_MEASURES,
   type NoteDuration,
@@ -21,12 +22,6 @@ const FIRST_MEASURE_INSET = 80;
 const MIN_MEASURE_WIDTH = 185;
 const CANVAS_HEIGHTS = { A4: 1123, A3: 1587, A5: 794 };
 const CANVAS_WIDTHS = { A4: 794, A3: 1123, A5: 559 };
-const DURATION_BEATS: Record<NoteDuration, number> = {
-  whole: 4,
-  half: 2,
-  quarter: 1,
-  eighth: 0.5,
-};
 const SPLIT_DURATION: Partial<Record<NoteDuration, NoteDuration>> = {
   whole: "half",
   half: "quarter",
@@ -62,7 +57,7 @@ function getElementPosition(
   measureWidth: number,
   beatsPerMeasure: number,
 ) {
-  const duration = DURATION_BEATS[element.duration];
+  const duration = DURATION_IN_BEATS[element.duration];
   const inset = element.measure === 0 ? FIRST_MEASURE_INSET : 0;
   const usableWidth = measureWidth - inset;
   return {
@@ -100,7 +95,7 @@ function getPlacement(
 
   const usableWidth = measureWidth - inset;
   const beats = (positionInMeasure - inset) / (usableWidth / beatsPerMeasure);
-  const durationBeats = DURATION_BEATS[duration];
+  const durationBeats = DURATION_IN_BEATS[duration];
   if (durationBeats > beatsPerMeasure) return null;
 
   return {
@@ -395,7 +390,7 @@ export default function ScoreCanvas() {
     setZoom(Math.max(0.4, Math.min(1, (availableWidth - 24) / width)));
   }, [canvasRef, setZoom, width]);
 
-  function getCanvasPoint(event: PointerEvent<HTMLCanvasElement>) {
+  function getCanvasPoint(event: MouseEvent<HTMLCanvasElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
     return {
       x: (event.clientX - bounds.left) * (event.currentTarget.width / bounds.width),
@@ -483,11 +478,7 @@ export default function ScoreCanvas() {
       return;
     }
     setToolMessage("");
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const scaleX = event.currentTarget.width / bounds.width;
-    const scaleY = event.currentTarget.height / bounds.height;
-    const clickX = (event.clientX - bounds.left) * scaleX;
-    const clickY = (event.clientY - bounds.top) * scaleY;
+    const { x: clickX, y: clickY } = getCanvasPoint(event);
     const hit = findElementAt(
       score.elements,
       clickX,
@@ -523,7 +514,7 @@ export default function ScoreCanvas() {
         ...hit,
         id: crypto.randomUUID(),
         duration: shorterDuration,
-        beat: hit.beat + DURATION_BEATS[shorterDuration],
+        beat: hit.beat + DURATION_IN_BEATS[shorterDuration],
       };
       updateScore((current) => ({
         ...current,
@@ -624,8 +615,8 @@ export default function ScoreCanvas() {
     if (!source) return;
 
     let measure = source.measure;
-    let beat = source.beat + DURATION_BEATS[source.duration];
-    if (beat + DURATION_BEATS[source.duration] > beatsPerMeasure) {
+    let beat = source.beat + DURATION_IN_BEATS[source.duration];
+    if (beat + DURATION_IN_BEATS[source.duration] > beatsPerMeasure) {
       measure += 1;
       beat = 0;
     }
@@ -690,7 +681,7 @@ export default function ScoreCanvas() {
         const direction = event.key === "ArrowRight" ? 1 : -1;
         let measure = selected.measure;
         let beat = selected.beat + direction * 0.5;
-        const maxBeat = beatsPerMeasure - DURATION_BEATS[selected.duration];
+        const maxBeat = beatsPerMeasure - DURATION_IN_BEATS[selected.duration];
         if (beat < 0 && measure > 0) {
           measure -= 1;
           beat = maxBeat;

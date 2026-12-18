@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useEditor } from "../../../editor/useEditor";
-import type { NoteDuration } from "../../../editor/model";
+import { DURATION_IN_BEATS } from "../../../editor/model";
 import "../sidebar.css";
 
 const KEYS = [
@@ -15,13 +15,6 @@ const KEYS = [
   "Mi mineur",
   "Ré mineur",
 ];
-const DURATION_BEATS: Record<NoteDuration, number> = {
-  whole: 4,
-  half: 2,
-  quarter: 1,
-  eighth: 0.5,
-};
-
 export default function Property() {
   const {
     score,
@@ -39,7 +32,7 @@ export default function Property() {
     const beatsPerMeasure = (timeNumerator * 4) / timeDenominator;
     const invalidNotes = score.elements.filter(
       (element) =>
-        element.beat + DURATION_BEATS[element.duration] > beatsPerMeasure,
+        element.beat + DURATION_IN_BEATS[element.duration] > beatsPerMeasure,
     );
     if (
       invalidNotes.length > 0 &&
@@ -56,7 +49,7 @@ export default function Property() {
       timeDenominator,
       elements: current.elements.filter(
         (element) =>
-          element.beat + DURATION_BEATS[element.duration] <= beatsPerMeasure,
+          element.beat + DURATION_IN_BEATS[element.duration] <= beatsPerMeasure,
       ),
     }));
     if (invalidNotes.some((element) => element.id === selectedElementId)) {

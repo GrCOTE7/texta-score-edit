@@ -2,15 +2,15 @@
 
 # TEXTA score edit
 
-**Le nouvel éditeur de partition musicale sur le web**
+**Le nouvel éditeur de partition musicale sur le web et bureau**
 
 </div>
 
 ## Pourquoi TEXTA score edit ?
 
-TEXTA score edit est un éditeur de partition musicale en ligne qui permet aux musiciens, compositeurs ou même enseignants de créer et modifier des partitions musicales facilement. Il offre une interface intuitive et des fonctionnalités avancées pour répondre aux besoins des utilisateurs de tous niveaux.
+TEXTA score edit est un éditeur de partition musicale pour Windows, Linux et en ligne permetant aux musiciens, compositeurs ou même enseignants de créer et modifier des partitions musicales facilement. Il offre une interface intuitive et des fonctionnalités avancées pour répondre aux besoins des utilisateurs de tous niveaux.
 
-Vous créez des fichiers localement mais l'application s'exécute dans votre navigateur. Vous pouvez donc l'utiliser sur n'importe quel appareil sans installation préalable (pas addaptée pour les mobiles pour l'instant).
+Pour la verion en ligne, vous créez des fichiers localement mais l'application s'exécute dans votre navigateur. Vous pouvez donc l'utiliser sur n'importe quel appareil sans installation préalable (pas addaptée pour les mobiles pour l'instant).
 
 ## Fonctionnalités principales
 

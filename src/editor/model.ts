@@ -54,7 +54,7 @@ const VALID_KEYS = [
   "Mi mineur",
   "Ré mineur",
 ];
-const DURATION_BEATS: Record<NoteDuration, number> = {
+export const DURATION_IN_BEATS: Record<NoteDuration, number> = {
   whole: 4,
   half: 2,
   quarter: 1,
@@ -105,7 +105,7 @@ export function isScoreDocument(value: unknown): value is ScoreDocument {
       !isScoreElement(element) ||
       element.measure >= Number(candidate.measureCount) ||
       element.beat * 2 !== Math.round(element.beat * 2) ||
-      element.beat + DURATION_BEATS[element.duration] > beatsPerMeasure
+      element.beat + DURATION_IN_BEATS[element.duration] > beatsPerMeasure
     ) {
       return false;
     }

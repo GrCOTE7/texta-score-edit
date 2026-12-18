@@ -1,12 +1,7 @@
 import type { ScoreDocument, ScoreElement } from "./model";
+import { DURATION_IN_BEATS } from "./model";
 
 const TICKS_PER_BEAT = 480;
-const DURATION_BEATS = {
-  whole: 4,
-  half: 2,
-  quarter: 1,
-  eighth: 0.5,
-} as const;
 
 const KEY_SIGNATURES: Record<
   string,
@@ -117,7 +112,7 @@ export function createMidiFile(score: ScoreDocument) {
       (element.measure * beatsPerMeasure + element.beat) * TICKS_PER_BEAT,
     );
     const endTick =
-      startTick + DURATION_BEATS[element.duration] * TICKS_PER_BEAT;
+      startTick + DURATION_IN_BEATS[element.duration] * TICKS_PER_BEAT;
     const pitch = midiPitch(element, score.clef, score.keySignature);
 
     events.push(
@@ -176,7 +171,7 @@ export async function createWavFile(score: ScoreDocument) {
 
     const start =
       ((element.measure * beatsPerMeasure + element.beat) * 60) / score.tempo;
-    const noteDuration = DURATION_BEATS[element.duration] * 60 / score.tempo;
+    const noteDuration = DURATION_IN_BEATS[element.duration] * 60 / score.tempo;
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
     oscillator.type = "sine";
@@ -254,7 +249,7 @@ export async function playScore(score: ScoreDocument, signal: AbortSignal) {
         startTime +
         ((element.measure * beatsPerMeasure + element.beat) * 60) /
           score.tempo;
-      const duration = (DURATION_BEATS[element.duration] * 60) / score.tempo;
+      const duration = (DURATION_IN_BEATS[element.duration] * 60) / score.tempo;
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
       oscillator.type = "sine";

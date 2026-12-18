@@ -6,22 +6,24 @@ type Props = {
   setActiveTab: (tab: SidebarTabName) => void;
 };
 
+const TABS: { id: SidebarTabName; icon: string; label: string }[] = [
+  { id: "property", icon: "♬", label: "Partition" },
+  { id: "page", icon: "▤", label: "Page" },
+  { id: "elements", icon: "♫", label: "Éléments" },
+  { id: "view", icon: "◐", label: "Affichage" },
+];
+
 export default function SidebarTab({ activeTab, setActiveTab }: Props) {
   return (
     <nav className="sidebar-tab" aria-label="Panneaux de l’éditeur">
-      {([
-        ["property", "♬", "Partition"],
-        ["page", "▤", "Page"],
-        ["elements", "♫", "Éléments"],
-        ["view", "◐", "Affichage"],
-      ] as const).map(([tab, icon, label]) => (
+      {TABS.map(({ id, icon, label }) => (
         <button
-          key={tab}
+          key={id}
           type="button"
-          onClick={() => setActiveTab(tab)}
-          className={activeTab === tab ? "active" : ""}
+          onClick={() => setActiveTab(id)}
+          className={activeTab === id ? "active" : ""}
           aria-label={label}
-          aria-pressed={activeTab === tab}
+          aria-pressed={activeTab === id}
           title={label}
         >
           <span aria-hidden="true">{icon}</span>

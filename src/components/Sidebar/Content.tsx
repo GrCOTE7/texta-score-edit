@@ -3,9 +3,10 @@ import Property from "./Property/Property";
 import Page from "./Page/Page";
 import Elements from "./elements/Elements";
 import View from "./View/View"
+import type { SidebarTab } from "../../editor/model";
 
 type Props = {
-  activeTab: string;
+  activeTab: SidebarTab;
 };
 
 export default function Content({ activeTab }: Props) {

@@ -1,0 +1,76 @@
+.canvas-toolbar {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.tool-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.canvas-toolbar button {
+  display: inline-flex;
+  min-height: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 3px);
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.canvas-toolbar .tool-button {
+  width: 34px;
+  padding: 0;
+  font-size: 17px;
+}
+
+.canvas-toolbar .tool-button.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--accent);
+}
+
+.canvas-toolbar button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--accent);
+}
+
+.canvas-toolbar .tool-button.active:hover {
+  background: var(--primary-soft);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  flex: 0 0 auto;
+  background: var(--border);
+}
+
+.canvas-toolbar .add-measure-button {
+  border-color: var(--border);
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.canvas-toolbar button:disabled {
+  border-color: var(--border);
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+}

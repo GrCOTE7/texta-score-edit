@@ -1,42 +1,32 @@
 import "./sidebar.css";
+import type { SidebarTab as SidebarTabName } from "../../editor/model";
 
 type Props = {
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
+  activeTab: SidebarTabName;
+  setActiveTab: (tab: SidebarTabName) => void;
 };
 
 export default function SidebarTab({ activeTab, setActiveTab }: Props) {
   return (
-    <div className="sidebar-tab">
-      <button
-        type="button"
-        onClick={() => setActiveTab("property")}
-        className={activeTab === "property" ? "active" : ""}
-      >
-        S
-      </button>
-
-      <button
-        type="button"
-        onClick={() => setActiveTab("page")}
-        className={activeTab === "page" ? "active" : ""}
-      >
-        P
-      </button>
-      <button
-        type="button"
-        onClick={() => setActiveTab("view")}
-        className={activeTab === "view" ? "active" : ""}
-      >
-        V
-      </button>
-      <button
-        type="button"
-        onClick={() => setActiveTab("elements")}
-        className={activeTab === "elements" ? "active" : ""}
-      >
-        E
-      </button>
-    </div>
+    <nav className="sidebar-tab" aria-label="Panneaux de l’éditeur">
+      {([
+        ["property", "♬", "Partition"],
+        ["page", "▤", "Page"],
+        ["elements", "♫", "Éléments"],
+        ["view", "◐", "Affichage"],
+      ] as const).map(([tab, icon, label]) => (
+        <button
+          key={tab}
+          type="button"
+          onClick={() => setActiveTab(tab)}
+          className={activeTab === tab ? "active" : ""}
+          aria-label={label}
+          aria-pressed={activeTab === tab}
+          title={label}
+        >
+          <span aria-hidden="true">{icon}</span>
+        </button>
+      ))}
+    </nav>
   );
 }

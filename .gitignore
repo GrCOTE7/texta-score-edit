@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+debug/
+target/
+
+
+gpui/Cargo.lock
+
+gpui/**/*.rs.bk
+
+gpui/*.pdb

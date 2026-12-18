@@ -56,6 +56,7 @@ npm run dev
 ### Desktop
 
 | | |
+| --- | --- |
 | **Technologies utilisées** | Rust, Cargo, GPUI |
 | **Licence** | [MIT](LICENSE) |
 | **Version** | 0.1.0 |

@@ -43,9 +43,19 @@ npm run dev
 
 ## Informations développement
 
+### Web
+
 | | |
 | --- | --- |
 | **Technologies utilisées** | Vite, React, TypeScript |
+| **Licence** | [MIT](LICENSE) |
+| **Version** | 0.1.1 |
+| **Auteur** | MarcelTEXTA |
+
+
+### Desktop
+
+| **Technologies utilisées** | Rust, Cargo, GPUI |
 | **Licence** | [MIT](LICENSE) |
 | **Version** | 0.1.0 |
 | **Auteur** | MarcelTEXTA |
